@@ -4,32 +4,49 @@ import time
 import matplotlib.pyplot as plt
 
 
-def merge_sort(arr):
-    if len(arr) <= 1:
-        return arr
+def merge_sort(numbers):
+    """
+    Sort a list of numbers using the merge sort algorithm.
 
-    mid = len(arr) // 2
-    left = merge_sort(arr[:mid])
-    right = merge_sort(arr[mid:])
+    The function returns a new sorted list and does not change
+    the original input list.
+    """
+    if len(numbers) <= 1:
+        return numbers
 
-    result = []
-    i = 0
-    j = 0
+    middle_index = len(numbers) // 2
+    left_half = merge_sort(numbers[:middle_index])
+    right_half = merge_sort(numbers[middle_index:])
 
-    while i < len(left) and j < len(right):
-        if left[i] < right[j]:
-            result.append(left[i])
-            i = i + 1
+    return merge(left_half, right_half)
+
+
+def merge(left_half, right_half):
+    """
+    Merge two already sorted lists into one sorted list.
+    """
+    sorted_numbers = []
+    left_index = 0
+    right_index = 0
+
+    while left_index < len(left_half) and right_index < len(right_half):
+        if left_half[left_index] <= right_half[right_index]:
+            sorted_numbers.append(left_half[left_index])
+            left_index += 1
         else:
-            result.append(right[j])
-            j = j + 1
+            sorted_numbers.append(right_half[right_index])
+            right_index += 1
 
-    result.extend(left[i:])
-    result.extend(right[j:])
-    return result
+    sorted_numbers.extend(left_half[left_index:])
+    sorted_numbers.extend(right_half[right_index:])
+
+    return sorted_numbers
 
 
 def measure_runtime(input_size):
+    """
+    Measure how long merge sort takes for a randomly generated list.
+    """
     numbers = [random.randint(0, 10000) for _ in range(input_size)]
 
     start_time = time.perf_counter()
@@ -40,6 +57,9 @@ def measure_runtime(input_size):
 
 
 def plot_runtime():
+    """
+    Plot the runtime of merge sort for different input sizes.
+    """
     input_sizes = [10, 50, 100, 500, 1000, 2000]
     runtimes = [measure_runtime(size) for size in input_sizes]
 
@@ -56,5 +76,14 @@ def plot_runtime():
     plt.show()
 
 
-print(merge_sort([5, 3, 8, 1, 2]))
-plot_runtime()
+def main():
+    example_numbers = [5, 3, 8, 1, 2]
+    sorted_numbers = merge_sort(example_numbers)
+
+    print("Original list:", example_numbers)
+    print("Sorted list:", sorted_numbers)
+    plot_runtime()
+
+
+if __name__ == "__main__":
+    main()
